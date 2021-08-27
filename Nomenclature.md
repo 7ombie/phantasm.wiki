@@ -60,8 +60,7 @@ register operations within functions. For example:
 
     define $sum of type $binop
 
-        local i32 $y
-        push 10, set $y
+        get 0, get 1, add i32
 
 The Comparison Instructions
 ---------------------------
