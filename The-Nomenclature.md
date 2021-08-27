@@ -1,0 +1,214 @@
+PHANTASM has its own nomenclature, including new terms and mnemonics.
+
+Identities, Indices & Identifiers
+---------------------------------
+
+PHANTASM uses the term *identity* (especially internally) to refer to an index
+within an indexspace (expressed as a number literal), or an identifier (bound
+to an index).
+
+The Constant & Reference Instructions
+-------------------------------------
+
+PHANTASM replaces the `const`, `ref.func`, and `ref.null` instructions with a
+a `push` mnemonic that has various forms. For example:
+
+    push i32 1
+    push pointer $func
+    push null pointer
+
+When the type is `i32`, it can be left implicit. For example:
+
+    push 1
+
+The Reftypes and Table Types
+----------------------------
+
+The WAT terms `funcref` and `externref` are replaced with `pointer` and
+`proxy`.
+
+PHANTASM does not use `func` or `extern`, instead employing different grammar
+that reuses `pointer` and `proxy`, making `func` and `extern` redundant. The
+WAT term `anyref` is spelled `mixed` in PHANTASM when defining a table type.
+For example:
+
+    define pointer table with 100
+    define proxy table with #100 to #200
+    define mixed table with #1000 max
+
+The Comparison Instructions
+---------------------------
+
+The `ref.is_null` and the positive comparisons (`eq`, `eqz`, `gt` and `lt`)
+use the `is` mnemonic. For example:
+
+    is null
+    is equal f64
+    is zero i32
+    is more s32
+    is less u64
+
+The negative comparisons (`ne`, `le` and `ge`) use the `not` mnemonic. For
+example:
+
+    not equal i32
+    not more f64
+    not less s32
+
+The Copy & Init Instructions
+----------------------------
+
+The `copy` mnemonic can reference a memory, table, memory bank or table bank,
+so is used for the WAT `memory.copy`, `table.copy`,  `memory.init` and
+`table.init` instructions. For example:
+
+    copy memory
+    copy memory $main to $audio
+    copy table 1 to $opcodes
+    copy table bank $pointers
+
+The Get and Set Instructions
+----------------------------
+
+The `get` and `set` instructions take an optional scope qualifier, one of
+`local`, `global` or `table`, which defaults to the lexical scope of the
+instruction (`local` inside functions, and `global` otherwise).
+
+This allows the `get` and `set` mnemonics to cover the WAT instructions
+`local.get`, `local.set`, `global.get`, `global.set`, `table.get` and
+`table.set`. For example:
+
+    get table $opcodes
+    get global 1
+    set local $x
+
+The qualifier is unnecessary in constant expressions, and for local
+register operations within functions. For example:
+
+    define variable i32 $x thus get $global
+
+    define $sum of type $binop
+
+        local i32 $y
+        push 10, set $y
+
+The Branch Logic Instructions
+-----------------------------
+
+PHANTASM spells the `if` block instruction `branch` (`branch` can still
+have an `else` block below it).
+
+The WAT branch instructions `br`, `br_if` and `br_table` are renamed to
+`jump`, `fork` and `exit`. For example:
+
+    branch $b of i32 -> i32
+
+        fork $b, jump
+
+    else
+
+        exit 1 2 $b
+
+The Shift & Rotate Instructions
+-------------------------------
+
+The `shr` and `shl` instruction use the `shift` mnemonic, and `rotr` and
+`rotl` use the `rotate` mnemonic.
+
+Both `shift` and `rotate` use a `left` or `right` qualifier:  For example:
+
+    rotate i64 left
+    shift s32 right
+
+The Extend & Expand Instructions
+--------------------------------
+
+The WAT `extend` instructions are divided into two types in PHANTASM, using
+the `extend` and `expand` mnemonics.
+
+Those instructions that zero-extend or sign-extend an `i32` to an `i64` still
+use the `extend` mnemonic. For example:
+
+    extend u32 to i64
+
+Those instructions that expand internal values (the least significant bytes),
+overwriting the higher bytes (where the result is the same length as the
+operand) use the `expand` mnemonic. For example:
+
+    expand i32 as s16
+
+This renaming also allowed the affected instructions to be simplified.
+
+The Call Indirect Instruction
+-----------------------------
+
+The `call_indirect` instruction is spelled `invoke`. For example:
+
+    invoke type $binop
+    invoke i32, i32 -> i32
+    invoke pointer -> void via $table
+
+The Population Count Instruction
+--------------------------------
+
+The `popcnt` instruction is spelled `nsa`. For example:
+
+    nsa i32
+
+The Truncate & Saturate Instructions
+------------------------------------
+
+PHANTASM spells `truncate` and `saturate` as `lop` and `sop`. For example:
+
+    lop f64 to s64
+    lop f32 sop s32
+
+The Ceiling Instruction
+-----------------------
+
+The `ceil` instruction is spelled `ceiling`. For example:
+
+    ceiling f64
+
+Except for primitive type names (like `i8`, `f64` *et cetera*), PHANTASM uses
+English words, spelt in full or using three-letter abbreviations or acronyms.
+Keeping `ceil` would have been the only exception.
+
+The Square Root Instruction
+---------------------------
+
+The `sqrt` instruction is spelled `root`.
+
+    root f32
+
+A WebAssembly cube-root instruction is unlikely to be added (and we could call
+it `cube` anyway), so there is no need to disambiguate.
+
+The Copy Sign Instruction
+-------------------------
+
+The `copysign` instruction is spelled `sign`. For example:
+
+    sign f32
+
+The Reinterpret Instruction
+---------------------------
+
+The `reinterpret` is spelled `cast`. For example:
+
+    cast f64 to i64
+    cast i32 to f32
+
+This may need to be reconsidered in light of current proposals, but there is no
+commitment to backwards compatibility at this stage, so the policy is complete
+optimism.
+
+The Exchange & Compare Exchange Instructions
+--------------------------------------------
+
+The `xchg` and `cmpxchg` atomic instructions are spelled `swap` and `broker`.
+For example:
+
+    atomic swap i32
+    atomic swap i64 as u8
+    atomic broker i64
