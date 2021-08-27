@@ -108,8 +108,8 @@ Users must be mindful of the fundamental differences between ints and floats
 exponent, or when using floating-point logic to define integers greater than
 about nine quadrillion (`9\15`).
 
-Encoding Number Literals
-------------------------
+Encoding
+--------
 
 When an evaluation happens in a float context, the result is a 64-bit float,
 which can be directly encoded to an `f64`, and easily cast to the nearest
