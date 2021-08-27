@@ -181,7 +181,7 @@ Keeping `ceil` would have been the only exception.
 The Square Root Instruction
 ---------------------------
 
-The `sqrt` instruction is spelled `root`.
+The `sqrt` instruction is spelled `root`. For example:
 
     root f32
 
