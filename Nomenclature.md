@@ -72,7 +72,7 @@ but supporting `function of <type>` for functions without identifiers. The type 
 *type reference* (as in the example above) or a *type expression*, which uses the skinny
 arrow. For example:
 
-    define $sum of i32, i32 -> i32 thus get 0, get 1, add i32
+    define function of i32, i32 -> i32 thus get 0, get 1, add i32
 
 The Comparison Instructions
 ---------------------------
