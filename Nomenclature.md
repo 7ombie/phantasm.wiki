@@ -11,7 +11,7 @@ The Constant & Reference Instructions
 -------------------------------------
 
 PHANTASM replaces the `const`, `ref.func`, and `ref.null` instructions with a
-a `push` mnemonic that has various forms. For example:
+`push` mnemonic that has various forms. For example:
 
     push i32 1
     push pointer $func
