@@ -13,7 +13,7 @@ The Reftypes and Table Types
 The WAT terms `funcref` and `externref` are replaced with `pointer` and
 `proxy`. For example:
 
-    define pointer table with 100
+    define pointer table with 256
 
     define proxy table with #100 to #200
 
