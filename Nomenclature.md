@@ -69,7 +69,7 @@ group multiple instructions on the same line, and these two features can be comb
 
 Note: The `of` keyword is used to define functions, using either `<identifier> of <type>` or
 `function of <type>` with unidentified functions. The type can use a *type reference* (as in
-the example above) or a *type expression*, which uses the skinny arrow. For example:
+the example above) or a *type expression*. For example:
 
     define function of i32, i32 -> i32 thus get 0, get 1, add i32
 
