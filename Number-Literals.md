@@ -37,7 +37,7 @@ usual implications.
 
 Note: Hexadecimal notation is normally used to express (implicitly) positive
 integers, but an explicit sign is permitted. The sign is always the first
-character of a number literal, so it must preceed the hash character (eg:
+character of a number literal, so it must proceed the hash character (eg:
 `+#7F` or `-#80.EE`).
 
 The Operator & Exponent
@@ -104,7 +104,7 @@ an integer (rounding towards the nearest whole number, and always rounding up
 when the fractional part is `.5`).
 
 Users must be mindful of the fundamental differences between ints and floats
-(regarding ranges and rounding *et cetera*), particulary when lowering by an
+(regarding ranges and rounding *et cetera*), particularly when lowering by an
 exponent, or when using floating-point logic to define integers greater than
 about nine quadrillion (`9\15`).
 
@@ -119,4 +119,4 @@ In a integer context, the result is always a signed integer. The width of
 the required data type, and whether or not it is signed or unsigned, together
 imply a valid range. If the result of the evaluation is outside of that range,
 the compilation process is aborted with an error message. Otherwise the result
-is encoded using the approriate LEB128 encoding scheme (signed or unsigned).
+is encoded using the appropriate LEB128 encoding scheme (signed or unsigned).
