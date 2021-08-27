@@ -1,7 +1,7 @@
 PHANTASM has its own nomenclature, including new terms and mnemonics.
 
-Identities, Indices & Identifiers
----------------------------------
+Identities
+----------
 
 PHANTASM uses the term *identity* (especially internally) to refer to an index
 within an indexspace (expressed as a number literal), or an identifier (bound
