@@ -32,7 +32,8 @@ expression evaluates to a single Unicode character.
 Escape expressions can be *named escape expressions* or
 *hexadecimal escape expressions*.
 
-### Named Escape Expressions
+Named Escape Expressions
+------------------------
 
 Named escape expressions only contain lowercase letters. The spellings are
 defined by PHANTASM, and only commonplace characters have names.
