@@ -13,12 +13,12 @@ The Mantissa
 
 The mantissa can be defined in one of four ways:
 
-+ *Decimal Integer Notation*: One or more decimal digits (eg: `0` or `153`).
-+ *Decimal Float Notation*: One or more decimal digits, followed by a dot,
++ *Decimal Integer*: One or more decimal digits (eg: `0` or `153`).
++ *Decimal Float*: One or more decimal digits, followed by a dot,
   then one or more decimal digits (eg: `0.0` or `1.53`).
-+ *Hexadecimal Integer Notation*: A hash (`#`) character, followed by one or
++ *Hexadecimal Integer*: A hash (`#`) character, followed by one or
   more, hexadecimal digits (eg: `#10` or `#7F`).
-+ *Hexadecimal Float Notation*: A hash (`#`) character, followed by one or
++ *Hexadecimal Float*: A hash (`#`) character, followed by one or
   more hexadecimal digits, then a dot, then one or more hexadecimal digits
   (eg: `#10.7F`).
 
