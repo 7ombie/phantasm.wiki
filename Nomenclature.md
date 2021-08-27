@@ -93,6 +93,9 @@ so is used for the WAT `memory.copy`, `table.copy`,  `memory.init` and
     copy table 1 to $opcodes
     copy table bank $pointers
 
+Note: The `to` part is optional when it refers a memory or table with a zero
+index.
+
 The Branch Logic Instructions
 -----------------------------
 
