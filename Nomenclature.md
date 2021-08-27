@@ -38,6 +38,31 @@ When the type is `i32`, it can be left implicit. For example:
 
     push 1
 
+The Get and Set Instructions
+----------------------------
+
+The `get` and `set` instructions take an optional scope qualifier, one of
+`local`, `global` or `table`, which defaults to the lexical scope of the
+instruction (`local` inside functions, and `global` otherwise).
+
+This allows the `get` and `set` mnemonics to cover the WAT instructions
+`local.get`, `local.set`, `global.get`, `global.set`, `table.get` and
+`table.set`. For example:
+
+    get table $opcodes
+    get global 1
+    set local $x
+
+The qualifier is unnecessary in constant expressions, and for local
+register operations within functions. For example:
+
+    define variable i32 $x thus get $global
+
+    define $sum of type $binop
+
+        local i32 $y
+        push 10, set $y
+
 The Comparison Instructions
 ---------------------------
 
@@ -68,31 +93,6 @@ so is used for the WAT `memory.copy`, `table.copy`,  `memory.init` and
     copy memory $main to $audio
     copy table 1 to $opcodes
     copy table bank $pointers
-
-The Get and Set Instructions
-----------------------------
-
-The `get` and `set` instructions take an optional scope qualifier, one of
-`local`, `global` or `table`, which defaults to the lexical scope of the
-instruction (`local` inside functions, and `global` otherwise).
-
-This allows the `get` and `set` mnemonics to cover the WAT instructions
-`local.get`, `local.set`, `global.get`, `global.set`, `table.get` and
-`table.set`. For example:
-
-    get table $opcodes
-    get global 1
-    set local $x
-
-The qualifier is unnecessary in constant expressions, and for local
-register operations within functions. For example:
-
-    define variable i32 $x thus get $global
-
-    define $sum of type $binop
-
-        local i32 $y
-        push 10, set $y
 
 The Branch Logic Instructions
 -----------------------------
