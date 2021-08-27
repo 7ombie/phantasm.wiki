@@ -43,17 +43,17 @@ The Get and Set Instructions
 
 The `get` and `set` instructions take an optional scope qualifier, one of
 `local`, `global` or `table`, which defaults to the lexical scope of the
-instruction (`local` inside functions, and `global` otherwise).
+instruction (`local` inside functions, and `global` otherwise). This allows
+the `get` and `set` mnemonics to cover the WAT instructions `local.get`,
+`local.set`, `global.get`, `global.set`, `table.get` and `table.set`.
 
-This allows the `get` and `set` mnemonics to cover the WAT instructions
-`local.get`, `local.set`, `global.get`, `global.set`, `table.get` and
-`table.set`. For example:
+The qualifiers are always allowed. For example:
 
     get table $opcodes
     get global 1
     set local $x
 
-The qualifier is unnecessary in constant expressions, and for local
+The qualifier becomes unnecessary in constant expressions, and for local
 register operations within functions. For example:
 
     define variable i32 $x thus get $global
