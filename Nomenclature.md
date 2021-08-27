@@ -1,9 +1,10 @@
 PHANTASM has its own nomenclature, including new terms and mnemonics.
 
-Note: WAT users may find some of these changes take things too far, but there is currently
-no commitment to any kind of backwards compatibility, so the policy is to move forwards
-optimistically, while accepting criticism, and incorporating feedback. Feel free to
-open an issue for any improvement you would like to see.
+Note: There is currently no commitment to any kind of backwards compatibility, so early
+adopters have the opportunity to improve the design of the language before anything is
+finalized. While nomenclature is a bikeshed issue, bikeshedding on our own time does
+no harm, and is a nice way to get to know each other. And we end up with a prettier
+bikeshed. For the foreseeable future, please treat the issue tracker as an open forum.
 
 Identities
 ----------
