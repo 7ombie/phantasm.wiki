@@ -76,7 +76,7 @@ the Unicode code point for the desired character:
 
 + `{1F680}`: A rocket emoji (🚀).
 + `{1F600}`: A grinning face emoji (😀).
-+ `{1F600 1F680}`: A grinning face, (immediately) followed by a rocket emoji (🚀😀).
++ `{1F600 1F680}`: A grinning face, (immediately) followed by a rocket emoji (😀🚀).
 
 Named expressions can be mixed with hexadecimal expressions. The following
 example creates indented bulletpoints with smiley face emojis:
