@@ -7,6 +7,23 @@ PHANTASM uses the term *identity* (especially internally) to refer to an index
 within an indexspace (expressed as a number literal), or an identifier (bound
 to an index).
 
+The Reftypes and Table Types
+----------------------------
+
+The WAT terms `funcref` and `externref` are replaced with `pointer` and
+`proxy`. For example:
+
+    define pointer table with 100
+
+    define proxy table with #100 to #200
+
+The WAT term `anyref` is spelled `mixed` in PHANTASM. For example:
+
+    define mixed table with #1000 max
+
+Note: PHANTASM does not use `func` or `extern`, instead employing a different
+grammar (reusing `pointer` and `proxy`), making `func` and `extern` redundant. 
+
 The Constant & Reference Instructions
 -------------------------------------
 
@@ -20,21 +37,6 @@ PHANTASM replaces the `const`, `ref.func`, and `ref.null` instructions with a
 When the type is `i32`, it can be left implicit. For example:
 
     push 1
-
-The Reftypes and Table Types
-----------------------------
-
-The WAT terms `funcref` and `externref` are replaced with `pointer` and
-`proxy`.
-
-PHANTASM does not use `func` or `extern`, instead employing different grammar
-that reuses `pointer` and `proxy`, making `func` and `extern` redundant. The
-WAT term `anyref` is spelled `mixed` in PHANTASM when defining a table type.
-For example:
-
-    define pointer table with 100
-    define proxy table with #100 to #200
-    define mixed table with #1000 max
 
 The Comparison Instructions
 ---------------------------
