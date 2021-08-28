@@ -67,9 +67,9 @@ constant expressions, and in local `get` and `set` operations within functions. 
 Note: The keyword `thus` is used to inline simple (one-line) blocks, and commas are used to
 group multiple instructions on the same line, and these two features can be combined.
 
-Note: The `of` keyword is used to define functions, using either `<identifier> of <type>` or
-`function of <type>` with unidentified functions. The type can use a *type reference* (as in
-the example above) or a *type expression*. For example:
+Note: The `of` keyword is used to define functions, normally using `<identifier> of <type>`,
+or using `function of <type>` for unidentified functions. In any case, the type can use a
+*type reference* (as in the example above) or a *type expression* (as below). For example:
 
     define function of i32 $x, i32 $y -> i32 thus get $x, get $y, add i32
 
