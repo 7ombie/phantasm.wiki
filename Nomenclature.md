@@ -12,6 +12,20 @@ Identities
 PHANTASM uses the term *identity* (especially internally) to refer to an index within an
 indexspace (expressed as a number literal), or an identifier (bound to an index).
 
+Agnostic Mnemonics & Gnostic Types
+----------------------------------
+
+PHANTASM has no signed or unsigned mnemonics. Instead the integer types (`i32` and `i64`)
+are used with `i` when the instruction is sign-agnostic, `s` when signed, and `u` when it
+is unsigned. For example:
+
+    div s32    ; instead of `div_s i32`
+
+This applies to pseudo-types like `u8` and `s16` too. For example:
+
+    load i64 as u16
+    expand i64 as s8
+
 The Reftypes and Table Types
 ----------------------------
 
