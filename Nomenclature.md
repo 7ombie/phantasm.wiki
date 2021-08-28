@@ -71,7 +71,7 @@ Note: The `of` keyword is used to define functions, using either `<identifier> o
 `function of <type>` with unidentified functions. The type can use a *type reference* (as in
 the example above) or a *type expression*. For example:
 
-    define function of i32, i32 -> i32 thus get 0, get 1, add i32
+    define function of i32 $x, i32 $y -> i32 thus get $x, get $y, add i32
 
 The Comparison Instructions
 ---------------------------
