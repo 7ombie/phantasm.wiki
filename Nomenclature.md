@@ -103,8 +103,11 @@ the WAT `memory.copy`, `table.copy`,  `memory.init` and `table.init` instruction
     copy table 1 to $opcodes
     copy table bank $pointers
 
-Note: The `to` part (the destination) is optional when it refers to a memory or table with
-a zero index (it cannot refer to a bank, as they are read-only).
+The `to` part defines the destination, and is optional when it refers to a memory or table
+with a zero index.
+
+Note: The destination cannot be a bank (as they are read-only), so the destination type
+(either memory or table) can be inferred from the operand type.
 
 The Branch Logic Instructions
 -----------------------------
