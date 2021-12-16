@@ -29,11 +29,14 @@ Documentation
 
 An assembly grammar naturally requires far less documentation than an abstract programming language, so it is possible to properly document the language with a crashcourse (covering all of the essentials) and a wiki (covering everything else).
 
-Note: The project may still publish auxiliary documentation (the grammar cheatsheet, for example), that summarizes information that is also available in the crashcourse or wiki.
+Note: The project may still publish auxiliary documentation ([the grammar cheatsheet[0], for example), that summarizes information that is also available in the crashcourse or wiki.
 
-The first edit of *The PHANTASM Crashcourse* is complete, and available as a PDF. It will be ported to the Web at some point.
+The first edit of [*The PHANTASM Crashcourse*][1] is complete, and available as a PDF. It will be ported to the Web at some point.
 
 The wiki only has a handful of articles currently. However (alongside the crashcourse), the wiki already includes everything required to begin using the language.
+
+[0]: https://github.com/7ombie/phantasm/blob/main/docs/grammar_cheatsheet.pdf
+[1]: https://github.com/7ombie/phantasm/blob/main/docs/crashcourse.pdf
 
 DWARF Implementation
 --------------------
