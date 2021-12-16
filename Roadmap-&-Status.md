@@ -1,6 +1,3 @@
-Project Roadmap & Status
-========================
-
 When introducing a novel language, the project must also develop an ecosystem around the language that is comprehensive enough to permit adoption. People obviously have different requirements, so it is difficult to know exactly when an ecosystem is mature enough for early adoption, or when it is production ready.
 
 This document contains a loose roadmap, broken into sections that each cover a specific aspect of the project, with a description of the priority and current status of each aspect.
