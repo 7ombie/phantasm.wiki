@@ -1,3 +1,10 @@
 Welcome to the PHANTASM Wiki.
 
-This wiki should cover everything that is not in the tutorial, and provide full details of the things that are covered. It is currently very incomplete, but progress is steady.
+This wiki contains everything that is beyond the scope of [*The PHANTASM Crashcourse*][0].
+
+The wiki will grow over time, but there are already enough articles to learn and use the language (assuming you have read the Crashcourse, which assumes you know how to program using the WebAssembly Text Format).
+
+Note: Also see [*The Abstract Grammar Cheatsheet* PDF][1]. It is a useful reference when you are unfamiliar with the grammar.
+
+[0]: https://github.com/7ombie/phantasm/blob/main/docs/crashcourse.pdf
+[1]: https://github.com/7ombie/phantasm/blob/main/docs/grammar_cheatsheet.pdf
