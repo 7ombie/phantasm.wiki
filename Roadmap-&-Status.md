@@ -35,25 +35,19 @@ The first edit of [*The PHANTASM Crashcourse*][1] is complete, and available as 
 
 The wiki only has a handful of articles currently. However (alongside the crashcourse), the wiki already includes everything required to begin using the language.
 
-[0]: https://github.com/7ombie/phantasm/blob/main/docs/grammar_cheatsheet.pdf
-[1]: https://github.com/7ombie/phantasm/blob/main/docs/crashcourse.pdf
-
 DWARF Implementation
 --------------------
 
-Preliminary work on the DWARF implementation has begun, but [the DWARF for WebAssembly spec][1] needs extending slightly to support languages like WAT and PHANTASM. I'm optimistic [this will be fixed][2] soon.
+Preliminary work on the DWARF implementation has begun, but [the DWARF for WebAssembly spec][2] needs extending slightly to support languages like WAT and PHANTASM. I'm optimistic [this will be fixed][3] soon.
 
 Once the DWARF spec is updated, and our implementation is complete, it will be possible to debug PHANTASM modules in DevTools, with source-mapped runtime errors, breakpoints, introspection *et cetera*.
 
 Note: The DWARF implementation is important, as PHANTASM is a source language. It it used to directly author and debug programs. This differs from WAT, which was designed for disassembling and examining WebAssembly binaries (when the source is unavailable).
 
-[1]: https://yurydelendik.github.io/webassembly-dwarf
-[2]: https://github.com/yurydelendik/webassembly-dwarf/issues/20
-
 Test Suite
 ----------
 
-Having a comprehensive test suite is obviously an important requirement, and this will be addressed as soon as the DWARF implementation is ready.
+Having a comprehensive test suite is obviously an important requirement. The plan was to do the DWARF implementation first, but given the issue with the spec, the test suite is currently the highest priority for the project.
 
 Editor Support
 --------------
@@ -88,4 +82,9 @@ Summary
 
 The grammar has been figured out, and a useful version of the language has been implemented. Everything has also been documented.
 
-The DWARF implementation has begun, and the test suite will be done next. Packages for VS Code and Node JS will also be published soon.
+The DWARF implementation is waiting on an update to the official spec, and the test suite will be completed next. Packages for VS Code and Node JS will also be published soon.
+
+[0]: https://github.com/7ombie/phantasm/blob/main/docs/grammar_cheatsheet.pdf
+[1]: https://github.com/7ombie/phantasm/blob/main/docs/crashcourse.pdf
+[2]: https://yurydelendik.github.io/webassembly-dwarf
+[3]: https://github.com/yurydelendik/webassembly-dwarf/issues/20
