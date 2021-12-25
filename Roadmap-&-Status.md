@@ -41,9 +41,14 @@ The wiki only has a handful of articles currently. However (alongside the crashc
 DWARF Implementation
 --------------------
 
-Now that the documentation is at least adequate, preliminary work on the DWARF implementation has begun. Once complete, it will be possible to debug PHANTASM modules in DevTools, with source-mapped runtime errors, breakpoints, introspection *et cetera*.
+Preliminary work on the DWARF implementation has begun, but [the DWARF for WebAssembly spec][1] needs extending slightly to support languages like WAT and PHANTASM. I'm optimistic [this will be fixed][2] soon.
 
-The DWARF implementation is important, as PHANTASM is a source language. It it used to directly author and debug programs. This differs from WAT, which was designed for disassembling and examining WebAssembly binaries (when the source is unavailable).
+Once the DWARF spec is updated, and our implementation is complete, it will be possible to debug PHANTASM modules in DevTools, with source-mapped runtime errors, breakpoints, introspection *et cetera*.
+
+Note: The DWARF implementation is important, as PHANTASM is a source language. It it used to directly author and debug programs. This differs from WAT, which was designed for disassembling and examining WebAssembly binaries (when the source is unavailable).
+
+[1]: https://yurydelendik.github.io/webassembly-dwarf
+[2]: https://github.com/yurydelendik/webassembly-dwarf/issues/20
 
 Test Suite
 ----------
